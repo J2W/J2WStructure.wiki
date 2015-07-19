@@ -28,7 +28,7 @@
             }
     };
 
-    J2WRestAdapter mJ2WRestAdapter = J2WHelper.getJ2WRestBuilder()
+    J2WRestAdapter mJ2WRestAdapter = J2WHelper.j2WRestBuilder()
                                               .setEndpoint("https://api.github.com")
                                               .setRequestInterceptor(requestInterceptor)
                                               .build();
@@ -50,7 +50,7 @@
             }
     };
     
-    J2WRestAdapter mJ2WRestAdapter = J2WHelper.getJ2WRestBuilder()
+    J2WRestAdapter mJ2WRestAdapter = J2WHelper.j2WRestBuilder()
                                               .setEndpoint("https://api.github.com")
                                               .setConverter(j2WConverter)
                                               .build();
@@ -71,7 +71,7 @@
             }
     }
 
-    J2WRestAdapter mJ2WRestAdapter = J2WHelper.getJ2WRestBuilder()
+    J2WRestAdapter mJ2WRestAdapter = J2WHelper.j2WRestBuilder()
                                               .setEndpoint("https://api.github.com")
                                               .setErrorHandler(new MyErrorHandler())
                                               .build();
@@ -125,12 +125,11 @@
     
 2.使用适配器<br />
 
-    J2WRestAdapter mJ2WRestAdapter = J2WHelper.getJ2WRestBuilder()
+    J2WRestAdapter mJ2WRestAdapter = J2WHelper.j2WRestBuilder()
                                               .setEndpoint("https://api.github.com")
                                               .build();
     //创建并返回接口实例
-    GitHubService service ＝ mJ2WRestAdapter.create(GitHubService.class);
+    GitHubService service ＝ J2WHelper.httpAdapter().create(GitHubService.class);
             
     //直接使用
     List<Repo> list = service.listRepos("octocat");
-
