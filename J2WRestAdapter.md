@@ -8,7 +8,7 @@
 说明: 必须给一个默认地址<br />
 用法:<br />
 
-    J2WRestAdapter mJ2WRestAdapter = J2WHelper.getJ2WRestBuilder()
+    J2WRestAdapter mJ2WRestAdapter = J2WHelper.j2WRestBuilder()
                                               .setEndpoint("https://api.github.com")
                                               .build();
     
