@@ -1,8 +1,7 @@
 ### J2WToast
 #### 功能: 提示信息
 ##### 默认
-
-    J2WToast.show("提示信息");
+    J2WHelper.toast().show("提示信息");
 
 ##### 定制
 
