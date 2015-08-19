@@ -40,7 +40,7 @@
 		}
 
 		@Override public TextHolder newViewHolder(ViewGroup viewGroup, int viewtype) {
-        	View v = mLayoutInflater.from(j2WActivity).inflate(R.layout.textitem, viewGroup, false);
+        	View v = mLayoutInflater..inflate(R.layout.textitem, viewGroup, false);
         	TextHolder holer = new TextHolder(v);
         	return holer;
         }
@@ -103,11 +103,11 @@
 		J2WViewHolder holer = null;
 		switch (viewtype) {
 			case TextBean.X_TYPE:
-				v = mLayoutInflater.from(j2WActivity).inflate(R.layout.textitem, viewGroup, false);
+				v = mLayoutInflater.inflate(R.layout.textitem, viewGroup, false);
 				holer = new TextHolder(v);
 				break;
 			case TextBean.Y_TYPE:
-				v = mLayoutInflater.from(j2WActivity).inflate(R.layout.textitemtwo, viewGroup, false);
+				v = mLayoutInflater.inflate(R.layout.textitemtwo, viewGroup, false);
 				holer = new TextHolderTwo(v);
 				break;
 			case TextBean.Z_TYPE:
