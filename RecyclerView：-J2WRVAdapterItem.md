@@ -146,3 +146,36 @@
 	
 		}
 	}
+
+##### 悬浮标题
+     //设置
+     j2WBuilder.recyclerviewStickyHeader(new BigramHeaderAdapter());
+
+    //定义
+    public class BigramHeaderAdapter extends J2WStickyAdapterItem<String, BigramHeaderAdapter.ViewHolder> {
+    
+        @Override public ViewHolder onCreateViewHolder(ViewGroup parent) {
+            View itemView = LayoutInflater.from(parent.getContext()).inflate(R.layout.top_header, parent, false);
+    
+            return new ViewHolder(itemView);
+        }
+    
+        @Override public void onBindViewHolder(ViewHolder headerViewHolder, int position) {
+            headerViewHolder.title.setText(getItems().get(position).subSequence(0, 2));
+        }
+    
+        @Override public long getHeaderId(int position) {
+            return getItems().get(position).subSequence(0, 2).hashCode();
+        }
+    
+        public static class ViewHolder extends RecyclerView.ViewHolder {
+    
+            TextView	title;
+    
+            public ViewHolder(View itemView) {
+                super(itemView);
+    
+                title = (TextView) itemView.findViewById(R.id.title);
+            }
+        }
+    }
