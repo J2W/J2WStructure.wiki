@@ -148,34 +148,39 @@
 	}
 
 ##### 悬浮标题
-     //设置
-     j2WBuilder.recyclerviewStickyHeader(new BigramHeaderAdapter());
+     //设置- 标题点击
+     j2WBuilder.recyclerviewStickyHeaderClick(StickyRecyclerHeadersTouchListener.OnHeaderClickListener);
+  //实现接口 - 其他都一致  实现接口  自动识别
+    public class BigramHeaderAdapter extends J2WRVAdapterItem<String, BigramHeaderAdapter.ViewHolder> implements J2WStickyHeaders{
+    
+    @Override public ViewHolder newViewHolder(ViewGroup viewGroup, int i) {
+		View view = mLayoutInflater.inflate(R.layout.item_client_map_list2, viewGroup, false);
+		ViewHolder holder = new ViewHolder(view);
+		return holder;
+	}
 
-    //定义
-    public class BigramHeaderAdapter extends J2WStickyAdapterItem<String, BigramHeaderAdapter.ViewHolder> {
-    
-        @Override public ViewHolder onCreateViewHolder(ViewGroup parent) {
-            View itemView = LayoutInflater.from(parent.getContext()).inflate(R.layout.top_header, parent, false);
-    
-            return new ViewHolder(itemView);
-        }
-    
-        @Override public void onBindViewHolder(ViewHolder headerViewHolder, int position) {
-            headerViewHolder.title.setText(getItems().get(position).subSequence(0, 2));
-        }
-    
-        @Override public long getHeaderId(int position) {
-            return getItems().get(position).subSequence(0, 2).hashCode();
-        }
-    
-        public static class ViewHolder extends RecyclerView.ViewHolder {
-    
-            TextView	title;
-    
-            public ViewHolder(View itemView) {
-                super(itemView);
-    
-                title = (TextView) itemView.findViewById(R.id.title);
-            }
-        }
-    }
+    //区分标题规则
+	@Override public long getHeaderId(int i) {
+		return getItem(i).section.charAt(0);
+	}
+
+	@Override public RecyclerView.ViewHolder onCreateHeaderViewHolder(ViewGroup viewGroup) {
+		View view = mLayoutInflater.from(J2WHelper.getInstance().getApplicationContext()).inflate(R.layout.layout_sticky_title, viewGroup, false);
+		HeaderViewHolder holder = new HeaderViewHolder(view);
+		return holder;
+	}
+
+	@Override public void onBindHeaderViewHolder(RecyclerView.ViewHolder viewHolder, int i) {
+		((HeaderViewHolder)viewHolder).title.setText(getItems().get(i).section);
+	}
+
+	class HeaderViewHolder extends RecyclerView.ViewHolder {
+
+		@Bind(R.id.title) TextView title;
+
+		public HeaderViewHolder(View itemView) {
+			super(itemView);
+			ButterKnife.bind(this, itemView);
+		}
+
+	}
