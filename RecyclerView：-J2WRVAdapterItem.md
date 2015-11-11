@@ -151,8 +151,7 @@
      //设置- 标题点击
      j2WBuilder.recyclerviewStickyHeaderClick(StickyRecyclerHeadersTouchListener.OnHeaderClickListener);
   //实现接口 - 其他都一致  实现接口  自动识别
-    public class BigramHeaderAdapter extends J2WRVAdapterItem<String, BigramHeaderAdapter.ViewHolder> implements J2WStickyHeaders{
-    
+    public class BigramHeaderAdapter extends J2WRVAdapterItem<String, BigramHeaderAdapter.ViewHolder> implements      J2WStickyHeaders{ 
     @Override public ViewHolder newViewHolder(ViewGroup viewGroup, int i) {
 		View view = mLayoutInflater.inflate(R.layout.item_client_map_list2, viewGroup, false);
 		ViewHolder holder = new ViewHolder(view);
