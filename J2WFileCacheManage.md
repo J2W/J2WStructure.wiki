@@ -31,8 +31,8 @@
         listObject.add(MyClass.SAMPLE_MYCLASS_3);
         return listObject;
     }
-//存
-            if (radioCheckId == R.id.string) {
+    //存
+    if (radioCheckId == R.id.string) {
                 J2WHelper.fileCacheManage().writeFile(CACHE_FILE_STRING, CACHE_FILE_CONTENT_STRING);
 
             } else if (radioCheckId == R.id.map) {
@@ -47,7 +47,7 @@
             } else if (radioCheckId == R.id.listobject) {
                 J2WHelper.fileCacheManage().writeObjectFile(CACHE_FILE_LIST_OBJECT, getCacheFileContentListObject());
             }
-  //读
+      //读
             if (radioCheckId == R.id.string) {
                 String fileContent = J2WHelper.fileCacheManage().readFile(CACHE_FILE_STRING);         
             } else if (radioCheckId == R.id.map) {
@@ -57,7 +57,7 @@
                 List<Map<String, Object>> listMapData = J2WHelper.fileCacheManage().readDataMapsFile(CACHE_FILE_LIST_MAP);
         
             } else if (radioCheckId == R.id.object) {
-                MyClass myClassSample = J2WHelper.fileCacheManage().readObjectFile(CACHE_FILE_OBJECT, new TypeToken<MyClass>(){}.getType());
+                MyClass myClassSample = J2WHelper.fileCacheManage().readObjectFile(CACHE_FILE_OBJECT, new       TypeToken<MyClass(){}.getType());
             } else if (radioCheckId == R.id.listobject) {
                 List<MyClass> myClassList = J2WHelper.fileCacheManage().readObjectFile(CACHE_FILE_LIST_OBJECT, new TypeToken<List<MyClass>>(){}.getType());
             }
