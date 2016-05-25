@@ -57,9 +57,9 @@
                 List<Map<String, Object>> listMapData = J2WHelper.fileCacheManage().readDataMapsFile(CACHE_FILE_LIST_MAP);
         
             } else if (radioCheckId == R.id.object) {
-                MyClass myClassSample = J2WHelper.fileCacheManage().readObjectFile(CACHE_FILE_OBJECT, new       TypeToken<MyClass(){}.getType());
+                MyClass myClassSample = J2WHelper.fileCacheManage().readObjectFile(CACHE_FILE_OBJECT, new       J2WType<MyClass(){}.getType());
             } else if (radioCheckId == R.id.listobject) {
-                List<MyClass> myClassList = J2WHelper.fileCacheManage().readObjectFile(CACHE_FILE_LIST_OBJECT, new TypeToken<List<MyClass>>(){}.getType());
+                List<MyClass> myClassList = J2WHelper.fileCacheManage().readObjectFile(CACHE_FILE_LIST_OBJECT, new J2WType<List<MyClass>>(){}.getType());
             }
 
 }
